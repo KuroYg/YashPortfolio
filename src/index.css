@@ -1,0 +1,419 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;700;800;900&family=Outfit:wght@200;300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --font-primary: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-mono: 'Space Grotesk', monospace;
+  --font-gow: 'Cinzel', serif;
+
+  /* Colors - GOW Midgard (Dark) */
+  --bg-darker: #050409;
+  --bg-dark: #0e0d12;
+  --bg-card: rgba(16, 15, 22, 0.65);
+  --bg-card-hover: rgba(25, 23, 33, 0.85);
+  
+  --primary: #ef8326;       /* Fire Amber */
+  --primary-glow: rgba(239, 131, 38, 0.35);
+  --secondary: #c9b688;     /* Norse Gold */
+  --secondary-glow: rgba(201, 182, 136, 0.35);
+  --accent: #e2d1a6;        /* Light Bronze */
+  --accent-glow: rgba(226, 209, 166, 0.25);
+  
+  --text-primary: #f4f1ea;
+  --text-secondary: #bab5a6;
+  --text-muted: #7d786a;
+  
+  --border-color: rgba(201, 182, 136, 0.15);
+  --border-color-hover: rgba(239, 131, 38, 0.3);
+  --border-glow: rgba(239, 131, 38, 0.2);
+
+  --shadow-glow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  --glass-blur: blur(12px);
+  --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-bounce: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Navbar specifics */
+  --bg-navbar-scrolled: rgba(14, 13, 18, 0.85);
+  --bg-navbar-unscrolled: rgba(16, 15, 22, 0.35);
+  --navbar-border-scrolled: rgba(239, 131, 38, 0.35);
+  --navbar-border-unscrolled: rgba(201, 182, 136, 0.15);
+
+  /* Menu Overlay background with transparency to see coverpage */
+  --bg-menu-overlay: rgba(5, 4, 9, 0.82);
+}
+
+/* Light Theme Variables - Alfheim Light Realm */
+:root.light-theme {
+  --bg-darker: #f9f8f5;
+  --bg-dark: #f0ede6;
+  --bg-card: rgba(255, 255, 255, 0.75);
+  --bg-card-hover: rgba(255, 255, 255, 0.95);
+  
+  --primary: #c48c3b;       /* Sun Gold */
+  --primary-glow: rgba(196, 140, 59, 0.2);
+  --secondary: #4a8296;     /* Alfheim Runic Blue */
+  --secondary-glow: rgba(74, 130, 150, 0.2);
+  --accent: #875d31;        /* Forest Brown */
+  --accent-glow: rgba(135, 93, 49, 0.15);
+  
+  --text-primary: #1c1a17;
+  --text-secondary: #514a42;
+  --text-muted: #8c8275;
+  
+  --border-color: rgba(196, 140, 59, 0.18);
+  --border-color-hover: rgba(74, 130, 150, 0.3);
+  --border-glow: rgba(196, 140, 59, 0.12);
+
+  --shadow-glow: 0 8px 32px 0 rgba(74, 130, 150, 0.05);
+
+  /* Navbar specifics */
+  --bg-navbar-scrolled: rgba(249, 248, 251, 0.85);
+  --bg-navbar-unscrolled: rgba(240, 237, 230, 0.4);
+  --navbar-border-scrolled: rgba(196, 140, 59, 0.25);
+  --navbar-border-unscrolled: rgba(196, 140, 59, 0.1);
+
+  /* Menu Overlay background with transparency to see coverpage in light mode */
+  --bg-menu-overlay: rgba(240, 237, 230, 0.82);
+}
+
+:root.light-theme .custom-cursor {
+  background: #1c1a17;
+}
+
+:root.light-theme .custom-cursor-glow {
+  border-color: rgba(196, 140, 59, 0.4);
+}
+
+:root.light-theme .cursor-hover .custom-cursor {
+  background: var(--secondary);
+}
+
+:root.light-theme .cursor-hover .custom-cursor-glow {
+  border-color: var(--secondary);
+  background: rgba(74, 130, 150, 0.05);
+}
+
+:root.light-theme ::-webkit-scrollbar-thumb {
+  background: rgba(124, 58, 237, 0.3);
+}
+
+:root.light-theme ::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 58, 237, 0.6);
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  cursor: none; /* Hide standard cursor for custom cursor */
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  background-color: var(--bg-darker);
+  color: var(--text-primary);
+  font-family: var(--font-primary);
+  font-size: 16px;
+}
+
+body {
+  overflow-x: hidden;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-darker);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.3);
+  border-radius: 4px;
+  border: 2px solid var(--bg-darker);
+  transition: var(--transition-smooth);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.6);
+}
+
+/* Utility Classes */
+.glass {
+  background: var(--bg-card);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-glow);
+  border-radius: 16px;
+  transition: var(--transition-smooth);
+}
+
+.glass-hover:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-color-hover);
+  box-shadow: 0 8px 32px 0 rgba(168, 85, 247, 0.15);
+  transform: translateY(-4px);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #ffffff 0%, #a855f7 50%, #00f2fe 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+:root.light-theme .text-gradient {
+  background: linear-gradient(135deg, #7c3aed 0%, #0284c7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-cyan {
+  background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-purple {
+  background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glow-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: 30px;
+  background: rgba(168, 85, 247, 0.1);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 500;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.1);
+  transition: var(--transition-bounce);
+  overflow: hidden;
+}
+
+.glow-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: 0.5s;
+}
+
+.glow-btn:hover {
+  transform: scale(1.05) translateY(-2px);
+  background: rgba(168, 85, 247, 0.25);
+  box-shadow: 0 0 25px rgba(168, 85, 247, 0.4);
+  border-color: rgba(168, 85, 247, 0.8);
+}
+
+.glow-btn:hover::before {
+  left: 100%;
+}
+
+.glow-btn-cyan {
+  background: rgba(0, 242, 254, 0.05);
+  border-color: rgba(0, 242, 254, 0.3);
+  box-shadow: 0 0 15px rgba(0, 242, 254, 0.05);
+}
+
+.glow-btn-cyan:hover {
+  background: rgba(0, 242, 254, 0.15);
+  box-shadow: 0 0 25px rgba(0, 242, 254, 0.35);
+  border-color: rgba(0, 242, 254, 0.8);
+}
+
+/* Background grid overlay */
+.coord-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-size: 60px 60px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  pointer-events: none;
+}
+
+:root.light-theme .coord-grid {
+  background-image: 
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+}
+
+.sandbox-dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+:root.light-theme .sandbox-dots {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.04) 1.5px, transparent 1.5px);
+}
+
+.coord-grid::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, transparent 20%, var(--bg-darker) 90%);
+}
+
+/* Cosmic Glow Elements */
+.glow-lamp {
+  position: absolute;
+  width: 40vw;
+  height: 40vw;
+  max-width: 500px;
+  border-radius: 50%;
+  filter: blur(140px);
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: -2;
+  mix-blend-mode: screen;
+}
+
+.glow-lamp-purple {
+  background: var(--primary);
+  top: 10%;
+  left: 5%;
+  animation: drift 25s infinite alternate ease-in-out;
+}
+
+.glow-lamp-cyan {
+  background: var(--secondary);
+  bottom: 20%;
+  right: 5%;
+  animation: drift 30s infinite alternate-reverse ease-in-out;
+}
+
+.glow-lamp-pink {
+  background: var(--accent);
+  top: 60%;
+  left: 50%;
+  animation: drift 20s infinite alternate ease-in-out;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(5%, 10%) scale(1.1);
+  }
+  100% {
+    transform: translate(-10%, -5%) scale(0.9);
+  }
+}
+
+/* Floating custom animations */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.float-slow {
+  animation: float 6s ease-in-out infinite;
+}
+
+.float-medium {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Custom Cursor Styles */
+.custom-cursor {
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border-radius: 50%;
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1000000;
+  transition: width 0.2s, height 0.2s, background-color 0.2s;
+}
+
+.custom-cursor-glow {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  background: transparent;
+  border-radius: 50%;
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 999999;
+  transition: width 0.3s, height 0.3s, border-color 0.3s, background-color 0.3s;
+}
+
+/* Hover Cursor States */
+.cursor-hover .custom-cursor {
+  width: 6px;
+  height: 6px;
+  background: var(--secondary);
+}
+
+.cursor-hover .custom-cursor-glow {
+  width: 54px;
+  height: 54px;
+  border-color: var(--secondary);
+  background: rgba(0, 242, 254, 0.05);
+  box-shadow: 0 0 15px rgba(0, 242, 254, 0.2);
+}
+
+/* Magnet element class */
+.magnetic {
+  transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Section styling */
+section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 100px 8% 80px 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Responsive fixes */
+@media (max-width: 992px) {
+  section {
+    padding: 80px 5% 60px 5%;
+  }
+  * {
+    cursor: auto !important; /* Restore default cursor on mobile */
+  }
+  .custom-cursor, .custom-cursor-glow {
+    display: none !important;
+  }
+}
