@@ -1,25 +1,63 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Send, CheckCircle, Mail, MapPin, Terminal } from "lucide-react";
+import { Send, CheckCircle, Mail, MapPin, Terminal, XCircle } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [status, setStatus] = useState("idle"); // idle, sending, success
+  const [status, setStatus] = useState("idle"); // idle, sending, success, error
+  const [emailError, setEmailError] = useState("");
 
-  const handleSubmit = (e) => {
+  const validateEmail = (val) => {
+    if (!val) {
+      setEmailError("Email is required");
+      return false;
+    }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(val)) {
+      setEmailError("Please enter a valid email address (e.g. user@domain.com)");
+      return false;
+    }
+    setEmailError("");
+    return true;
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    const isEmailValid = validateEmail(form.email);
     if (!form.name || !form.email || !form.message) return;
+    if (!isEmailValid) return;
 
     setStatus("sending");
-    // Simulate API request send
-    setTimeout(() => {
-      setStatus("success");
-      setForm({ name: "", email: "", message: "" });
-      
-      // Reset back to idle after a few seconds
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/gauryash206@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          message: form.message,
+          _subject: "website response",
+          _captcha: "false"
+        })
+      });
+
+      if (response.ok) {
+        setStatus("success");
+        setForm({ name: "", email: "", message: "" });
+        setTimeout(() => setStatus("idle"), 4000);
+      } else {
+        setStatus("error");
+        setTimeout(() => setStatus("idle"), 4000);
+      }
+    } catch (error) {
+      console.error("Error sending email:", error);
+      setStatus("error");
       setTimeout(() => setStatus("idle"), 4000);
-    }, 1500);
+    }
   };
 
   return (
@@ -128,10 +166,14 @@ export default function Contact() {
                   type="email"
                   required
                   value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setForm({ ...form, email: val });
+                    if (emailError) validateEmail(val);
+                  }}
                   style={{
                     background: "var(--bg-darker)",
-                    border: "1px solid var(--border-color)",
+                    border: `1px solid ${emailError ? "#ef4444" : "var(--border-color)"}`,
                     borderRadius: "8px",
                     padding: "12px 16px",
                     color: "var(--text-primary)",
@@ -141,9 +183,30 @@ export default function Contact() {
                     transition: "var(--transition-smooth)"
                   }}
                   className="interactive"
-                  onFocus={(e) => (e.target.style.borderColor = "var(--primary)")}
-                  onBlur={(e) => (e.target.style.borderColor = "var(--border-color)")}
+                  onFocus={(e) => (e.target.style.borderColor = emailError ? "#ef4444" : "var(--primary)")}
+                  onBlur={(e) => {
+                    e.target.style.borderColor = emailError ? "#ef4444" : "var(--border-color)";
+                    validateEmail(e.target.value);
+                  }}
                 />
+                <AnimatePresence>
+                  {emailError && (
+                    <motion.span
+                      initial={{ opacity: 0, height: 0, marginTop: 0 }}
+                      animate={{ opacity: 1, height: "auto", marginTop: 4 }}
+                      exit={{ opacity: 0, height: 0, marginTop: 0 }}
+                      transition={{ duration: 0.2 }}
+                      style={{
+                        fontSize: "0.75rem",
+                        color: "#ef4444",
+                        fontFamily: "var(--font-mono)",
+                        overflow: "hidden"
+                      }}
+                    >
+                      {emailError}
+                    </motion.span>
+                  )}
+                </AnimatePresence>
               </div>
 
               {/* Message field */}
@@ -184,8 +247,8 @@ export default function Contact() {
                   justifyContent: "center",
                   gap: "10px",
                   padding: "14px 28px",
-                  background: status === "success" ? "rgba(34, 197, 94, 0.15)" : "rgba(168, 85, 247, 0.1)",
-                  border: `1px solid ${status === "success" ? "#22c55e" : "rgba(168, 85, 247, 0.4)"}`,
+                  background: status === "success" ? "rgba(34, 197, 94, 0.15)" : status === "error" ? "rgba(239, 68, 68, 0.15)" : "rgba(168, 85, 247, 0.1)",
+                  border: `1px solid ${status === "success" ? "#22c55e" : status === "error" ? "#ef4444" : "rgba(168, 85, 247, 0.4)"}`,
                   borderRadius: "8px",
                   color: "var(--text-primary)",
                   fontFamily: "var(--font-mono)",
@@ -202,6 +265,11 @@ export default function Contact() {
                   <>
                     <CheckCircle size={16} color="#22c55e" />
                     <span>TRANSMITTED SUCCESSFULLY</span>
+                  </>
+                ) : status === "error" ? (
+                  <>
+                    <XCircle size={16} color="#ef4444" />
+                    <span>TRANSMISSION FAILED</span>
                   </>
                 ) : (
                   <>
